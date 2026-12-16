@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: linear-gradient(135deg, #1a1040, #3b1d6e 45%, #0f4c81);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* soft glowing blobs behind the glass */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+}
+body::before {
+  width: 320px;
+  height: 320px;
+  background: #ff5fa2;
+  top: 8%;
+  left: 12%;
+  opacity: 0.45;
+}
+body::after {
+  width: 360px;
+  height: 360px;
+  background: #22d3ee;
+  bottom: 6%;
+  right: 10%;
+  opacity: 0.4;
+}
+
+.calculator {
+  width: min(92vw, 360px);
+  padding: 22px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.display {
+  min-height: 120px;
+  padding: 14px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  word-break: break-all;
+}
+
+.history {
+  min-height: 24px;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.current {
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  transition: font-size 0.15s ease;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.key:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.key:active,
+.key.pressed {
+  transform: scale(0.92);
+}
+
+.key:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.key.fn {
+  background: rgba(255, 255, 255, 0.26);
+  color: #fff;
+}
+.key.fn:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.key.op {
+  background: linear-gradient(145deg, #ff8a5c, #ff4d8d);
+  font-size: 1.7rem;
+}
+.key.op:hover {
+  filter: brightness(1.1);
+}
+.key.op.active {
+  background: #fff;
+  color: #ff4d8d;
+}
+
+.key.equals {
+  background: linear-gradient(145deg, #22d3ee, #6366f1);
+  font-size: 1.7rem;
+}
+.key.equals:hover {
+  filter: brightness(1.1);
+}
